@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * DRM MIPI-DSI panel driver for Samsung AMS678 ER2 (ASUS ROG Phone 7 / AI2205)
- * 1080x2448 6.78" AMOLED Command Mode DSC panel (60/90/120/144/165 Hz).
+ * 1080x2448 6.78" AMOLED Command Mode DSC panel (60/90/120/144 Hz).
  */
 
 #include <linux/backlight.h>
@@ -356,8 +356,8 @@ static int samsung_ams678_unprepare(struct drm_panel *panel)
 }
 
 static const struct drm_display_mode samsung_ams678_modes[] = {
-	{ /* 165 Hz (preferred default) */
-		.clock = (1080 + 30 + 4 + 12) * (2448 + 2 + 1 + 14) * 165 / 1000,
+	{ /* 144 Hz (preferred default) */
+		.clock = (1080 + 30 + 4 + 12) * (2448 + 2 + 1 + 14) * 144 / 1000,
 		.hdisplay = 1080,
 		.hsync_start = 1080 + 30,
 		.hsync_end = 1080 + 30 + 4,
@@ -379,19 +379,6 @@ static const struct drm_display_mode samsung_ams678_modes[] = {
 		.vsync_start = 2448 + 2,
 		.vsync_end = 2448 + 2 + 1,
 		.vtotal = 2448 + 2 + 1 + 12,
-		.width_mm = 69,
-		.height_mm = 157,
-	},
-	{ /* 144 Hz */
-		.clock = (1080 + 30 + 4 + 12) * (2448 + 2 + 1 + 14) * 144 / 1000,
-		.hdisplay = 1080,
-		.hsync_start = 1080 + 30,
-		.hsync_end = 1080 + 30 + 4,
-		.htotal = 1080 + 30 + 4 + 12,
-		.vdisplay = 2448,
-		.vsync_start = 2448 + 2,
-		.vsync_end = 2448 + 2 + 1,
-		.vtotal = 2448 + 2 + 1 + 14,
 		.width_mm = 69,
 		.height_mm = 157,
 	},
