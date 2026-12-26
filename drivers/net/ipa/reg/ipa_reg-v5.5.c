@@ -465,6 +465,14 @@ static const u32 reg_endp_filter_cache_cfg_fmask[] = {
 REG_STRIDE_FIELDS(ENDP_FILTER_CACHE_CFG, endp_filter_cache_cfg,
 		  0x0000105c, 0x0080);
 
+static const u32 reg_endp_init_prod_cfg_fmask[] = {
+	[TX_INSTANCE]					= BIT(0),
+						/* Bits 1-31 reserved */
+};
+
+REG_STRIDE_FIELDS(ENDP_INIT_PROD_CFG, endp_init_prod_cfg,
+		  0x0000106c, 0x0080);
+
 static const u32 reg_endp_router_cache_cfg_fmask[] = {
 	[CACHE_MSK_SRC_ID]				= BIT(0),
 	[CACHE_MSK_SRC_IP]				= BIT(1),
@@ -477,7 +485,7 @@ static const u32 reg_endp_router_cache_cfg_fmask[] = {
 };
 
 REG_STRIDE_FIELDS(ENDP_ROUTER_CACHE_CFG, endp_router_cache_cfg,
-		  0x00001060, 0x0080);
+		  0x00001070, 0x0080);
 
 /* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
 REG(IPA_IRQ_STTS, ipa_irq_stts, 0x0000c008 + 0x1000 * GSI_EE_AP);
@@ -549,6 +557,7 @@ static const struct reg *reg_array[] = {
 	[ENDP_INIT_SEQ]			= &reg_endp_init_seq,
 	[ENDP_STATUS]			= &reg_endp_status,
 	[ENDP_FILTER_CACHE_CFG]		= &reg_endp_filter_cache_cfg,
+	[ENDP_INIT_PROD_CFG]		= &reg_endp_init_prod_cfg,
 	[ENDP_ROUTER_CACHE_CFG]		= &reg_endp_router_cache_cfg,
 	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
 	[IPA_IRQ_EN]			= &reg_ipa_irq_en,

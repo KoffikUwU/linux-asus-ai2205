@@ -1777,6 +1777,22 @@ static void ipa_endpoint_reset(struct ipa_endpoint *endpoint)
 			ret, endpoint->channel_id, endpoint->endpoint_id);
 }
 
+static void ipa_endpoint_init_prod_cfg(struct ipa_endpoint *endpoint)
+{
+	u32 endpoint_id = endpoint->endpoint_id;
+	struct ipa *ipa = endpoint->ipa;
+	const struct reg *reg;
+	u32 val;
+
+	if (ipa->version < IPA_VERSION_5_5 || endpoint->toward_ipa)
+		return;
+
+	reg = ipa_reg(ipa, ENDP_INIT_PROD_CFG);
+	val = reg_encode(reg, TX_INSTANCE, endpoint->config.rx.tx_instance);
+
+	iowrite32(val, ipa->reg_virt + reg_n_offset(reg, endpoint_id));
+}
+
 static void ipa_endpoint_program(struct ipa_endpoint *endpoint)
 {
 	if (endpoint->toward_ipa) {
@@ -1809,6 +1825,7 @@ static void ipa_endpoint_program(struct ipa_endpoint *endpoint)
 	ipa_endpoint_init_rsrc_grp(endpoint);
 	ipa_endpoint_init_seq(endpoint);
 	ipa_endpoint_status(endpoint);
+	ipa_endpoint_init_prod_cfg(endpoint);
 }
 
 int ipa_endpoint_enable_one(struct ipa_endpoint *endpoint)

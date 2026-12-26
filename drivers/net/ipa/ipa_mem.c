@@ -588,6 +588,8 @@ static int ipa_smem_init(struct ipa *ipa, size_t size)
 
 	ipa->smem_iova = iova;
 	ipa->smem_size = size;
+	ipa->smem_phys = addr;
+	ipa->smem_raw_size = actual;
 
 	return 0;
 }

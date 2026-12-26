@@ -27,6 +27,9 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa_reg_id reg_id)
 	case ENDP_ROUTER_CACHE_CFG:
 		return version >= IPA_VERSION_5_0;
 
+	case ENDP_INIT_PROD_CFG:
+		return version >= IPA_VERSION_5_5;
+
 	case IPA_BCR:
 	case COUNTER_CFG:
 		return version < IPA_VERSION_4_5;

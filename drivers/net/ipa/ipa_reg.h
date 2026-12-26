@@ -96,6 +96,7 @@ enum ipa_reg_id {
 	ENDP_STATUS,
 	ENDP_FILTER_ROUTER_HSH_CFG,			/* Not IPA v4.2 */
 	ENDP_FILTER_CACHE_CFG,				/* IPA v5.0+ */
+	ENDP_INIT_PROD_CFG,				/* IPA v5.5+, RX only */
 	ENDP_ROUTER_CACHE_CFG,				/* IPA v5.0+ */
 	/* The IRQ registers that follow are only used for GSI_EE_AP */
 	IPA_IRQ_STTS,
@@ -535,6 +536,11 @@ enum ipa_reg_endp_filter_router_hsh_cfg_field_id {
 	ROUTER_HASH_MSK_PROTOCOL,
 	ROUTER_HASH_MSK_METADATA,
 	ROUTER_HASH_MSK_ALL,		/* Bitwise OR of the above 6 fields */
+};
+
+/* ENDP_INIT_PROD_CFG register */
+enum ipa_reg_endp_init_prod_cfg_field_id {
+	TX_INSTANCE,
 };
 
 /* ENDP_FILTER_CACHE_CFG and ENDP_ROUTER_CACHE_CFG registers */

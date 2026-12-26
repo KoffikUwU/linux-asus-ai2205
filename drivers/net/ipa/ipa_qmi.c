@@ -380,7 +380,9 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
 			req.hw_stats_quota_base_addr =
 				ipa->mem_offset + mem->offset;
 			req.hw_stats_quota_size_valid = 1;
-			req.hw_stats_quota_size = ipa->mem_offset + mem->size;
+			req.hw_stats_quota_size =
+				ipa->version >= IPA_VERSION_5_5 ?
+				mem->size : ipa->mem_offset + mem->size;
 		}
 
 		/* If the DROP stats region is defined, include it */
@@ -390,7 +392,33 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
 			req.hw_stats_drop_base_addr =
 				ipa->mem_offset + mem->offset;
 			req.hw_stats_drop_size_valid = 1;
-			req.hw_stats_drop_size = ipa->mem_offset + mem->size;
+			req.hw_stats_drop_size =
+				ipa->version >= IPA_VERSION_5_5 ?
+				mem->size : ipa->mem_offset + mem->size;
+		}
+	}
+
+	/* IPA v5.5+ (SM8550) requires SMEM size & filter/periph stats TLVs */
+	if (ipa->version >= IPA_VERSION_5_5) {
+		mem = ipa_mem_find(ipa, IPA_MEM_STATS_FILTER_ROUTE);
+		if (mem && mem->size) {
+			req.hw_flt_stats_valid = 1;
+			req.hw_flt_stats.start_addr = mem->offset;
+			req.hw_flt_stats.size = 0x340;
+			req.hw_flt_stats.start_index = 0x80;
+			req.hw_flt_stats.end_index = 0xb3;
+		}
+
+		if (ipa->smem_raw_size) {
+			req.ipa_smem_info_valid = 1;
+			req.ipa_smem_info.start = 0;
+			req.ipa_smem_info.size = ipa->smem_raw_size;
+		}
+
+		if (ipa->smem_phys) {
+			req.periph_stats_smem_info_valid = 1;
+			req.periph_stats_smem_info.start = (u32)ipa->smem_phys;
+			req.periph_stats_smem_info.size = 0x800;
 		}
 	}
 

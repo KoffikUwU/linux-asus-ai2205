@@ -93,6 +93,7 @@ struct ipa_endpoint_rx {
 	bool aggr_hard_limit;
 	bool aggr_close_eof;
 	bool holb_drop;
+	u8 tx_instance;
 };
 
 /**
