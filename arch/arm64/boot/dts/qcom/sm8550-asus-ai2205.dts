@@ -4067,6 +4067,7 @@
 			iommus = <0x3a 0x40 0x00>;
 			phys = <0xef>;
 			phy-names = "usb2-phy";
+			qcom,select-utmi-as-pipe-clk;
 			dr_mode = "peripheral";
 			maximum-speed = "high-speed";
 			snps,hird-threshold = [00];

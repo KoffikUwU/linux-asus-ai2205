@@ -17,7 +17,7 @@ Prebuilt `vmlinuz`, `sm8550-asus-ai2205.dtb`, `.config`, and modules are availab
 - `drivers/gpu/drm/panel/panel-samsung-ams678.c` — MIPI-DSI + DSC 1.1 DRM panel driver for the Samsung AMS678 ER2 OLED (`1080x2448`, 60/90/120/144 Hz, hardware backlight). Capped at 144 Hz because 165 Hz resume from blanking is unreliable.
 - `drivers/net/ipa/` — IPA v5.5 SM8550 fixes (`0x9000` SMEM filter table size, 32 KiB AP-modem RX buffer, endpoint/QMI/QSB fixes for `rmnet_ipa0`).
 - `sound/soc/qcom/sc8280xp.c`, `drivers/soc/qcom/apr.c` — dual-codec and GPR probe ordering fixes for dual `CS35L45` stereo speakers on `SENARY_MI2S_RX`.
-- `arch/arm64/boot/dts/qcom/sm8550-asus-ai2205.dts` — ROG Phone 7 device tree (Adreno 740, AMS678, FT5x06 touch, UFS 4.0, WCN7850 Wi-Fi/BT, modem, CS35L45 speakers, flash LED, OV13B10/OV8856 cameras, `vreg_s6g_1p8 = 1.856V`, `crypto@1dfa000` disabled for 547 MHz DDR scaling).
+- `arch/arm64/boot/dts/qcom/sm8550-asus-ai2205.dts` — ROG Phone 7 device tree (Adreno 740, AMS678, FT5x06 touch, UFS 4.0, WCN7850 Wi-Fi/BT, modem, CS35L45 speakers, flash LED, OV13B10/OV8856 cameras, `vreg_s6g_1p8 = 1.856V`, `crypto@1dfa000` disabled and `qcom,select-utmi-as-pipe-clk` on `usb@a600000` for cable-less USB hot-plug and 547 MHz DDR scaling).
 - `arch/arm64/configs/sm8550_asus_ai2205_defconfig` — full tested ARM64 config.
 
 ## Building
